@@ -41,85 +41,83 @@
 }
 
 :root {
-  /* Notion Design System - Clean & Professional */
-  --radius: 0.5rem; /* 8px - Notion standard radius */
-  
-  /* Primary Colors - Notion Clean White */
-  --background: oklch(0.9686 0.0039 85.87);     /* #f6f5f4 - Notion gray background */
-  --foreground: oklch(0.0 0 0);                 /* #000000 - Strong black text (92% opacity) */
-  --card: oklch(1.0 0 0);                       /* #ffffff - Pure white cards */
-  --card-foreground: oklch(0.0 0 0);
-  
-  /* Popover */
+  --radius: 0.625rem; /* 10px - slightly more refined */
+
+  /* Modern Violet Finance Design System */
+  --background: oklch(0.975 0.010 285);     /* #F7F6FF - slight violet tint */
+  --foreground: oklch(0.11 0.055 285);      /* #0D0B24 - deep violet-black */
+  --card: oklch(1.0 0 0);                   /* #ffffff */
+  --card-foreground: oklch(0.11 0.055 285);
+
   --popover: oklch(1.0 0 0);
-  --popover-foreground: oklch(0.0 0 0);
-  
-  /* Primary Action - Notion Blue */
-  --primary: oklch(0.5373 0.1647 248.05);       /* #0075de - Notion blue */
-  --primary-foreground: oklch(1.0 0 0);         /* #ffffff */
-  
-  /* Secondary - Light Gray Background */
-  --secondary: oklch(0.9490 0.0078 85.87);      /* #f0eee6 - Light neutral surface */
-  --secondary-foreground: oklch(0.2353 0 0);    /* Dark gray text */
-  
-  /* Muted Tones */
-  --muted: oklch(0.9686 0.0039 85.87);          /* #f6f5f4 - Same as background */
-  --muted-foreground: oklch(0.4706 0 0);        /* rgba(0,0,0,0.5) - Muted text */
-  
-  /* Accent - Light Blue (Secondary Color) */
-  --accent: oklch(0.9647 0.0196 248.05);        /* #f2f9ff - Light blue background */
-  --accent-foreground: oklch(0.5373 0.1647 248.05); /* #0075de - Blue text */
-  
-  /* Status Colors with Light Backgrounds */
-  --destructive: oklch(0.6196 0.1765 27.33);    /* #f77463 - Soft red */
+  --popover-foreground: oklch(0.11 0.055 285);
+
+  /* Primary - Deep Violet */
+  --primary: oklch(0.518 0.215 274);        /* #5B4FCF */
+  --primary-foreground: oklch(1.0 0 0);
+
+  /* Secondary - Light violet surface */
+  --secondary: oklch(0.945 0.030 285);      /* #EDEAFF */
+  --secondary-foreground: oklch(0.30 0.08 285);
+
+  /* Muted */
+  --muted: oklch(0.955 0.015 285);
+  --muted-foreground: oklch(0.52 0.045 285); /* #6B6891 */
+
+  /* Accent - Light violet tint */
+  --accent: oklch(0.945 0.030 285);         /* #EDEAFF */
+  --accent-foreground: oklch(0.518 0.215 274);
+
+  /* Status Colors */
+  --destructive: oklch(0.62 0.21 25);
   --destructive-foreground: oklch(1.0 0 0);
-  
-  --success: oklch(0.6471 0.1373 142.50);       /* Green */
+
+  --success: oklch(0.65 0.18 145);
   --success-foreground: oklch(1.0 0 0);
-  
-  --warning: oklch(0.9098 0.0784 85.87);        /* #fff5e0 - Light yellow */
-  --warning-foreground: oklch(0.3922 0.0784 85.87); /* Dark yellow text */
-  
-  --info: oklch(0.9647 0.0196 248.05);          /* #f2f9ff - Light blue */
-  --info-foreground: oklch(0.5373 0.1647 248.05);
-  
-  --neutral: oklch(0.9333 0.0024 85.87);        /* #e9e8e6 - Neutral gray */
-  --neutral-foreground: oklch(0.2353 0 0);
-  
-  /* Borders and Inputs */
-  --border: oklch(0.8980 0.0039 85.87);         /* rgba(0,0,0,0.1) - Notion border */
-  --input: oklch(1.0 0 0);                      /* White input background */
-  --ring: oklch(0.5373 0.1647 248.05);          /* Blue focus ring */
+
+  --warning: oklch(0.92 0.10 75);
+  --warning-foreground: oklch(0.38 0.12 65);
+
+  --info: oklch(0.945 0.030 285);
+  --info-foreground: oklch(0.518 0.215 274);
+
+  --neutral: oklch(0.93 0.015 285);
+  --neutral-foreground: oklch(0.30 0.04 285);
+
+  /* Borders & Inputs */
+  --border: oklch(0.87 0.025 285);
+  --input: oklch(1.0 0 0);
+  --ring: oklch(0.518 0.215 274);
 }
 
 .dark {
-  --background: oklch(0.1765 0.0039 286.38);
-  --foreground: oklch(0.9804 0 0);
-  --card: oklch(0.2196 0.0039 286.38);
-  --card-foreground: oklch(0.9804 0 0);
-  --popover: oklch(0.2196 0.0039 286.38);
-  --popover-foreground: oklch(0.9804 0 0);
-  --primary: oklch(0.6275 0.1647 248.05);
+  --background: oklch(0.14 0.04 285);
+  --foreground: oklch(0.96 0.008 285);
+  --card: oklch(0.185 0.04 285);
+  --card-foreground: oklch(0.96 0.008 285);
+  --popover: oklch(0.185 0.04 285);
+  --popover-foreground: oklch(0.96 0.008 285);
+  --primary: oklch(0.63 0.215 274);
   --primary-foreground: oklch(1.0 0 0);
-  --secondary: oklch(0.3137 0.0078 85.87);
-  --secondary-foreground: oklch(0.9804 0 0);
-  --muted: oklch(0.2549 0.0039 286.38);
-  --muted-foreground: oklch(0.6275 0.0078 286.38);
-  --accent: oklch(0.2941 0.0196 248.05);
-  --accent-foreground: oklch(0.8039 0.1647 248.05);
-  --destructive: oklch(0.5686 0.1765 27.33);
-  --destructive-foreground: oklch(0.9804 0 0);
-  --success: oklch(0.5686 0.1373 142.50);
-  --success-foreground: oklch(0.9804 0 0);
-  --warning: oklch(0.7255 0.0784 85.87);
-  --warning-foreground: oklch(0.2196 0.0039 286.38);
-  --info: oklch(0.2941 0.0196 248.05);
-  --info-foreground: oklch(0.8039 0.1647 248.05);
-  --neutral: oklch(0.3137 0.0024 85.87);
-  --neutral-foreground: oklch(0.9804 0 0);
-  --border: oklch(0.3137 0.0039 286.38);
-  --input: oklch(0.2549 0.0039 286.38);
-  --ring: oklch(0.6275 0.1647 248.05);
+  --secondary: oklch(0.22 0.05 285);
+  --secondary-foreground: oklch(0.96 0.008 285);
+  --muted: oklch(0.22 0.04 285);
+  --muted-foreground: oklch(0.60 0.04 285);
+  --accent: oklch(0.255 0.05 285);
+  --accent-foreground: oklch(0.78 0.12 274);
+  --destructive: oklch(0.57 0.21 25);
+  --destructive-foreground: oklch(0.96 0.008 285);
+  --success: oklch(0.57 0.18 145);
+  --success-foreground: oklch(0.96 0.008 285);
+  --warning: oklch(0.70 0.12 75);
+  --warning-foreground: oklch(0.18 0.04 285);
+  --info: oklch(0.255 0.05 285);
+  --info-foreground: oklch(0.78 0.12 274);
+  --neutral: oklch(0.28 0.03 285);
+  --neutral-foreground: oklch(0.96 0.008 285);
+  --border: oklch(0.26 0.04 285);
+  --input: oklch(0.22 0.04 285);
+  --ring: oklch(0.63 0.215 274);
 }
 
 @layer base {
@@ -128,13 +126,77 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica", "Arial", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC",
+      "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
     font-feature-settings: "tnum";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  /* Gradient text for light backgrounds */
+  .gradient-text {
+    background: linear-gradient(135deg, #5b4fcf 0%, #7b6fef 50%, #4f9eff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient text for dark backgrounds */
+  .gradient-text-light {
+    background: linear-gradient(135deg, #e0d9ff 0%, #c4b5fd 50%, #93c5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Dark hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(135deg, #0d0b24 0%, #1a1245 50%, #0d1b3e 100%);
+  }
+
+  /* Card elevation shadows */
+  .card-shadow {
+    box-shadow:
+      0 1px 2px rgba(91, 79, 207, 0.04),
+      0 2px 8px rgba(91, 79, 207, 0.06);
+  }
+
+  .card-shadow-hover {
+    box-shadow:
+      0 4px 16px rgba(91, 79, 207, 0.12),
+      0 8px 32px rgba(91, 79, 207, 0.06);
+  }
+
+  .card-shadow-lg {
+    box-shadow:
+      0 8px 32px rgba(91, 79, 207, 0.12),
+      0 16px 64px rgba(91, 79, 207, 0.06);
+  }
+
+  /* Primary gradient number */
+  .metric-number {
+    background: linear-gradient(135deg, #4338ca 0%, #5b4fcf 50%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Warning gradient number */
+  .metric-number-warning {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }

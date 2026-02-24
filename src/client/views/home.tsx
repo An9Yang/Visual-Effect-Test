@@ -1,24 +1,15 @@
-/**
- * 主仪表盘页面 - Notion 风格
- * 
- * 整合财务概览指标和订阅列表
- * 
- * 布局结构：
- * 1. 顶部：关键指标看板（月度支出、订阅数量、近期续费）
- * 2. 中部：操作栏（搜索、筛选、新增按钮）
- * 3. 主体：订阅列表（桌面表格/移动卡片）
- * 
- * 特性：
- * - 响应式布局适配
- * - 实时数据获取和更新
- * - 搜索和筛选功能
- * - Notion 风格的简洁、专业美学
- */
-
 import { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { Plus, Search, TrendingUp, Package, AlertCircle, BarChart3 } from "lucide-react";
+import {
+  Plus,
+  Search,
+  TrendingUp,
+  Package,
+  AlertCircle,
+  BarChart3,
+  Wallet,
+} from "lucide-react";
 import { trpc } from "@/client/trpc";
 import { MetricsCard } from "@/components/metrics-card";
 import { SubscriptionTable } from "@/components/subscription-table";
@@ -55,7 +46,6 @@ export function HomePage() {
     trpc.subscription.list.queryOptions()
   );
 
-  // 计算指标
   const monthlyTotal = useMemo(
     () => calculateMonthlyTotal(subscriptions),
     [subscriptions]
@@ -71,7 +61,6 @@ export function HomePage() {
     [subscriptions]
   );
 
-  // 筛选订阅
   const filteredSubscriptions = useMemo(() => {
     return subscriptions.filter((sub) => {
       const matchesSearch = sub.name
@@ -87,70 +76,96 @@ export function HomePage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="text-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary/20 border-t-primary"></div>
+          <div
+            className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-t-primary"
+            style={{ borderColor: "rgba(91,79,207,0.15)", borderTopColor: "#5B4FCF" }}
+          />
           <p className="mt-4 text-sm text-muted-foreground">加载中...</p>
         </div>
       </div>
     );
   }
 
+  const now = new Date();
+  const monthLabel = now.toLocaleDateString("zh-CN", {
+    year: "numeric",
+    month: "long",
+  });
+
   return (
     <div className="min-h-screen bg-background">
-      {/* 页面头部 - Notion 风格 */}
+      {/* Header */}
       <header className="border-b border-border bg-card">
-        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-10">
-          <div>
-            <h1 className="text-[32px] font-semibold tracking-tight text-foreground">
-              订阅管家
-            </h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              清晰掌控你的软件订阅支出，避免意外扣费
-            </p>
+        <div className="mx-auto max-w-7xl px-6 py-7 sm:px-8 lg:px-10">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div
+                className="flex h-9 w-9 items-center justify-center rounded-xl"
+                style={{
+                  background:
+                    "linear-gradient(135deg, #5B4FCF 0%, #7C3AED 100%)",
+                }}
+              >
+                <Wallet className="h-4.5 w-4.5 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                  我的订阅
+                </h1>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {monthLabel} · 掌控每一笔周期性支出
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* 主内容区 */}
-      <main className="mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-10">
-        {/* 关键指标看板 - Notion 卡片风格 */}
-        <div className="grid gap-6 md:grid-cols-3">
+      {/* Main content */}
+      <main className="mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-10">
+        {/* Metrics */}
+        <div className="grid gap-4 md:grid-cols-3">
           <MetricsCard
-            title="月度支出总览"
+            title="月度支出估算"
             value={`¥${monthlyTotal.toFixed(2)}`}
-            subtitle="所有活跃订阅的预估月开销"
+            subtitle="所有活跃订阅折算月均支出"
             icon={TrendingUp}
             variant="primary"
           />
           <MetricsCard
-            title="订阅资产盘点"
+            title="活跃订阅"
             value={activeSubscriptions.length}
-            subtitle={`共 ${subscriptions.length} 个订阅`}
+            subtitle={`共 ${subscriptions.length} 个订阅（含已取消）`}
             icon={Package}
             variant="default"
           />
           <MetricsCard
-            title="近期续费预警"
+            title="7 天内续费"
             value={upcomingBillings.length}
-            subtitle="未来 7 天内即将扣费"
+            subtitle={
+              upcomingBillings.length > 0
+                ? "请确保账户余额充足"
+                : "近期暂无续费计划"
+            }
             icon={AlertCircle}
             variant={upcomingBillings.length > 0 ? "warning" : "default"}
           />
         </div>
 
-        {/* 操作栏 - Notion 风格 */}
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-1 gap-2">
+        {/* Toolbar */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-1 gap-2.5">
             <div className="relative flex-1 sm:max-w-xs">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="搜索服务名称..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 pl-9 bg-card border-border text-sm focus-visible:ring-1 focus-visible:ring-ring"
+                className="h-9 border-border bg-card pl-9 text-sm focus-visible:ring-1 focus-visible:ring-ring"
               />
             </div>
             <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger className="!h-9 w-[130px] bg-card border-border text-sm">
+              <SelectTrigger className="!h-9 w-[130px] border-border bg-card text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -165,30 +180,34 @@ export function HomePage() {
               </SelectContent>
             </Select>
           </div>
-          <Button 
-            variant="outline"
-            onClick={() => navigate({ to: "/app/dashboard" as any })}
-            className="h-9 border-border bg-card px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
-          >
-            <BarChart3 className="mr-1.5 h-4 w-4" />
-            数据分析
-          </Button>
-          <Button 
-            onClick={() => setIsModalOpen(true)}
-            className="h-9 bg-primary text-primary-foreground hover:bg-primary/90 px-4 text-sm font-medium"
-          >
-            <Plus className="mr-1.5 h-4 w-4" />
-            新增订阅
-          </Button>
+          <div className="flex items-center gap-2.5">
+            <Button
+              variant="outline"
+              onClick={() => navigate({ to: "/app/dashboard" as any })}
+              className="h-9 border-border bg-card px-4 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
+            >
+              <BarChart3 className="mr-1.5 h-4 w-4" />
+              支出分析
+            </Button>
+            <Button
+              onClick={() => setIsModalOpen(true)}
+              className="h-9 px-4 text-sm font-medium text-white"
+              style={{
+                background: "linear-gradient(135deg, #5B4FCF 0%, #7C3AED 100%)",
+                boxShadow: "0 2px 8px rgba(91, 79, 207, 0.3)",
+              }}
+            >
+              <Plus className="mr-1.5 h-4 w-4" />
+              新增订阅
+            </Button>
+          </div>
         </div>
 
-        {/* 订阅列表 */}
-        <div className="mt-6">
-          {/* 完全空状态 - 无任何订阅 */}
+        {/* Subscription List */}
+        <div className="mt-5">
           {subscriptions.length === 0 ? (
             <EmptyState onAction={() => setIsModalOpen(true)} />
           ) : filteredSubscriptions.length === 0 ? (
-            // 有订阅但筛选后为空
             <EmptySearchResult
               searchQuery={searchQuery}
               onClear={() => {
@@ -197,20 +216,17 @@ export function HomePage() {
               }}
             />
           ) : isMobile ? (
-            // 移动端卡片视图
             <div className="space-y-3">
               {filteredSubscriptions.map((sub) => (
                 <SubscriptionCard key={sub.id} subscription={sub} />
               ))}
             </div>
           ) : (
-            // 桌面端表格视图
             <SubscriptionTable subscriptions={filteredSubscriptions} />
           )}
         </div>
       </main>
 
-      {/* 新增订阅模态框 */}
       <SubscriptionModal open={isModalOpen} onOpenChange={setIsModalOpen} />
     </div>
   );
