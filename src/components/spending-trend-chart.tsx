@@ -1,21 +1,12 @@
 /**
  * 支出趋势图组件
- * 
- * 使用折线图展示月度支出趋势
- * 
- * Props:
- * - data: 月度支出数据数组
- * 
- * 特性：
- * - 响应式设计
- * - Notion 风格配色
- * - 平滑曲线
- * - 交互式 tooltip
+ *
+ * 使用面积图展示月度支出趋势，渐变填充增强视觉效果
  */
 
 import {
-  LineChart,
-  Line,
+  AreaChart,
+  Area,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -31,15 +22,14 @@ interface SpendingTrendChartProps {
 }
 
 export function SpendingTrendChart({ data }: SpendingTrendChartProps) {
-  // 自定义 Tooltip
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="rounded-lg border border-border bg-card p-3 shadow-lg">
+        <div className="rounded-xl border border-border/50 bg-card/95 p-3 shadow-[var(--shadow-lg)] backdrop-blur-sm">
           <p className="text-sm font-medium text-foreground">
             {payload[0].payload.month}
           </p>
-          <p className="mt-1 text-lg font-semibold text-primary">
+          <p className="mt-1 text-lg font-bold text-primary">
             ¥{payload[0].value.toFixed(2)}
           </p>
         </div>
@@ -50,28 +40,43 @@ export function SpendingTrendChart({ data }: SpendingTrendChartProps) {
 
   return (
     <ResponsiveContainer width="100%" height={300}>
-      <LineChart data={data} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="oklch(0.9 0 0)" />
+      <AreaChart data={data} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
+        <defs>
+          <linearGradient id="spendGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="oklch(0.55 0.19 268)" stopOpacity={0.2} />
+            <stop offset="100%" stopColor="oklch(0.55 0.19 268)" stopOpacity={0} />
+          </linearGradient>
+        </defs>
+        <CartesianGrid
+          strokeDasharray="3 3"
+          stroke="oklch(0.92 0.005 260)"
+          vertical={false}
+        />
         <XAxis
           dataKey="month"
-          stroke="oklch(0.5 0 0)"
+          stroke="oklch(0.5 0.015 260)"
           style={{ fontSize: "12px" }}
+          tickLine={false}
+          axisLine={false}
         />
         <YAxis
-          stroke="oklch(0.5 0 0)"
+          stroke="oklch(0.5 0.015 260)"
           style={{ fontSize: "12px" }}
           tickFormatter={(value) => `¥${value}`}
+          tickLine={false}
+          axisLine={false}
         />
         <Tooltip content={<CustomTooltip />} />
-        <Line
+        <Area
           type="monotone"
           dataKey="amount"
-          stroke="oklch(0.55 0.15 255)"
-          strokeWidth={3}
-          dot={{ fill: "oklch(0.55 0.15 255)", r: 4 }}
-          activeDot={{ r: 6 }}
+          stroke="oklch(0.55 0.19 268)"
+          strokeWidth={2.5}
+          fill="url(#spendGradient)"
+          dot={{ fill: "oklch(0.55 0.19 268)", r: 4, strokeWidth: 2, stroke: "#fff" }}
+          activeDot={{ r: 6, stroke: "oklch(0.55 0.19 268)", strokeWidth: 2, fill: "#fff" }}
         />
-      </LineChart>
+      </AreaChart>
     </ResponsiveContainer>
   );
 }

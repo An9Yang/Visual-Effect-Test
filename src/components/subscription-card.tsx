@@ -1,14 +1,7 @@
 /**
- * 订阅卡片组件 - Notion 风格
- * 
+ * 订阅卡片组件
+ *
  * 移动端展示订阅列表的卡片流
- * 
- * 特性：
- * - Notion 风格的简洁卡片设计
- * - 紧凑但信息完整的布局
- * - 微妙的边框和阴影
- * - 支持编辑和删除操作
- * - 浅色次级颜色标识状态
  */
 
 import { useState } from "react";
@@ -33,9 +26,9 @@ interface SubscriptionCardProps {
 }
 
 const statusColors = {
-  active: "bg-success/20 text-success hover:bg-success/30 border-success/30",
-  cancelled: "bg-neutral text-neutral-foreground hover:bg-neutral/80 border-border",
-  trial: "bg-warning text-warning-foreground hover:bg-warning/90 border-warning/50",
+  active: "bg-gradient-to-r from-emerald-500/10 to-emerald-500/5 text-emerald-600 border-emerald-500/20",
+  cancelled: "bg-muted text-muted-foreground border-border/50",
+  trial: "bg-gradient-to-r from-amber-500/10 to-amber-500/5 text-amber-600 border-amber-500/20",
 };
 
 export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
@@ -66,72 +59,76 @@ export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
 
   return (
     <>
-      <div className="rounded-lg border border-border bg-card p-5 shadow-[0px_3px_9px_rgba(0,0,0,0.03)] hover:shadow-[0px_4px_18px_rgba(0,0,0,0.04),0px_2px_7px_rgba(0,0,0,0.02)] transition-all duration-200">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <h3 className="font-medium text-base truncate text-foreground">
-                {subscription.name}
-              </h3>
-              {subscription.website && (
-                <a
-                  href={subscription.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0"
+      <div className="relative rounded-2xl border border-border/50 bg-card p-5 shadow-[var(--shadow-md)] hover:shadow-[var(--shadow-lg)] transition-all duration-300 overflow-hidden">
+        {/* Left accent strip */}
+        <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-primary to-purple-500 rounded-l-2xl" />
+        <div className="pl-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="font-semibold text-base truncate text-foreground">
+                  {subscription.name}
+                </h3>
+                {subscription.website && (
+                  <a
+                    href={subscription.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors" />
+                  </a>
+                )}
+              </div>
+              <div className="mt-3 flex items-baseline gap-1.5">
+                <span className="text-[32px] font-extrabold tabular-nums leading-none text-foreground">
+                  {currencySymbols[subscription.currency]}
+                  {subscription.amount.toFixed(2)}
+                </span>
+                <span className="text-sm text-muted-foreground">
+                  / {billingCycleLabels[subscription.billingCycle]}
+                </span>
+              </div>
+              <p className={`mt-3 text-sm font-medium ${daysUntil <= 3 ? "text-amber-600" : "text-muted-foreground"}`}>
+                下次扣费：{formatDaysUntil(daysUntil)}
+              </p>
+              <div className="mt-3 flex gap-2">
+                <Badge variant="outline" className="text-xs font-semibold border-border/50">
+                  {subscriptionCategoryLabels[subscription.category]}
+                </Badge>
+                <Badge
+                  variant="outline"
+                  className={`text-xs font-semibold transition-colors ${statusColors[subscription.status]}`}
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors" />
-                </a>
-              )}
+                  {subscriptionStatusLabels[subscription.status]}
+                </Badge>
+              </div>
             </div>
-            <div className="mt-3 flex items-baseline gap-1.5">
-              <span className="text-[28px] font-semibold tabular-nums leading-none text-foreground">
-                {currencySymbols[subscription.currency]}
-                {subscription.amount.toFixed(2)}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                / {billingCycleLabels[subscription.billingCycle]}
-              </span>
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              下次扣费：{formatDaysUntil(daysUntil)}
-            </p>
-            <div className="mt-3 flex gap-2">
-              <Badge variant="outline" className="text-xs font-medium border-border">
-                {subscriptionCategoryLabels[subscription.category]}
-              </Badge>
-              <Badge
-                variant="outline"
-                className={`text-xs font-medium transition-colors ${statusColors[subscription.status]}`}
+            <div className="flex flex-col gap-1 shrink-0">
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-7 w-7 rounded-lg hover:bg-accent/50 transition-colors"
+                onClick={() => setIsEditing(true)}
               >
-                {subscriptionStatusLabels[subscription.status]}
-              </Badge>
+                <Pencil className="h-3.5 w-3.5" />
+              </Button>
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-7 w-7 rounded-lg text-destructive hover:bg-destructive/10 transition-colors"
+                onClick={handleDelete}
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </Button>
             </div>
           </div>
-          <div className="flex flex-col gap-1 shrink-0">
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-7 w-7 rounded-md hover:bg-accent/50 transition-colors"
-              onClick={() => setIsEditing(true)}
-            >
-              <Pencil className="h-3.5 w-3.5" />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-7 w-7 rounded-md text-destructive hover:bg-destructive/10 transition-colors"
-              onClick={handleDelete}
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-            </Button>
-          </div>
+          {subscription.notes && (
+            <p className="mt-4 text-sm text-muted-foreground border-t border-border/50 pt-4">
+              {subscription.notes}
+            </p>
+          )}
         </div>
-        {subscription.notes && (
-          <p className="mt-4 text-sm text-muted-foreground border-t border-border pt-4">
-            {subscription.notes}
-          </p>
-        )}
       </div>
 
       <SubscriptionModal

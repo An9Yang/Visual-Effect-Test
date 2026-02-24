@@ -1,14 +1,7 @@
 /**
- * 订阅列表表格组件 - Notion 风格
- * 
+ * 订阅列表表格组件
+ *
  * 桌面端展示订阅列表的结构化表格
- * 
- * 特性：
- * - Notion 风格的简洁表格设计
- * - 悬停时显示操作按钮
- * - 浅色次级颜色标识状态
- * - 支持编辑和删除操作
- * - 清晰的视觉层次
  */
 
 import { useState } from "react";
@@ -41,9 +34,9 @@ interface SubscriptionTableProps {
 }
 
 const statusColors = {
-  active: "bg-success/20 text-success hover:bg-success/30 border-success/30",
-  cancelled: "bg-neutral text-neutral-foreground hover:bg-neutral/80 border-border",
-  trial: "bg-warning text-warning-foreground hover:bg-warning/90 border-warning/50",
+  active: "bg-gradient-to-r from-emerald-500/10 to-emerald-500/5 text-emerald-600 border-emerald-500/20",
+  cancelled: "bg-muted text-muted-foreground border-border/50",
+  trial: "bg-gradient-to-r from-amber-500/10 to-amber-500/5 text-amber-600 border-amber-500/20",
 };
 
 export function SubscriptionTable({
@@ -75,26 +68,26 @@ export function SubscriptionTable({
 
   return (
     <>
-      <div className="rounded-lg border border-border bg-card overflow-hidden shadow-[0px_3px_9px_rgba(0,0,0,0.03)]">
+      <div className="rounded-2xl border border-border/50 bg-card overflow-hidden shadow-[var(--shadow-md)]">
         <Table>
           <TableHeader>
-            <TableRow className="hover:bg-transparent border-border">
-              <TableHead className="font-medium text-muted-foreground text-sm h-11">
+            <TableRow className="hover:bg-transparent border-border/50 bg-muted/50">
+              <TableHead className="font-semibold text-muted-foreground text-xs uppercase tracking-wider h-11">
                 服务名称
               </TableHead>
-              <TableHead className="font-medium text-muted-foreground text-sm h-11">
+              <TableHead className="font-semibold text-muted-foreground text-xs uppercase tracking-wider h-11">
                 金额/周期
               </TableHead>
-              <TableHead className="font-medium text-muted-foreground text-sm h-11">
+              <TableHead className="font-semibold text-muted-foreground text-xs uppercase tracking-wider h-11">
                 下次扣费
               </TableHead>
-              <TableHead className="font-medium text-muted-foreground text-sm h-11">
+              <TableHead className="font-semibold text-muted-foreground text-xs uppercase tracking-wider h-11">
                 分类
               </TableHead>
-              <TableHead className="font-medium text-muted-foreground text-sm h-11">
+              <TableHead className="font-semibold text-muted-foreground text-xs uppercase tracking-wider h-11">
                 状态
               </TableHead>
-              <TableHead className="w-[100px] font-medium text-muted-foreground text-sm h-11">
+              <TableHead className="w-[100px] font-semibold text-muted-foreground text-xs uppercase tracking-wider h-11">
                 操作
               </TableHead>
             </TableRow>
@@ -103,11 +96,11 @@ export function SubscriptionTable({
             {subscriptions.map((sub) => {
                 const daysUntil = getDaysUntilNextBilling(sub.nextBillingDate);
                 return (
-                  <TableRow 
-                    key={sub.id} 
-                    className="group border-border hover:bg-accent/30 transition-colors duration-150"
+                  <TableRow
+                    key={sub.id}
+                    className="group border-border/50 hover:bg-accent/40 transition-colors duration-150"
                   >
-                    <TableCell className="font-medium text-sm py-3.5">
+                    <TableCell className="font-medium text-sm py-4">
                       <div className="flex items-center gap-2">
                         <span className="text-foreground">{sub.name}</span>
                         {sub.website && (
@@ -122,9 +115,9 @@ export function SubscriptionTable({
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className="py-3.5">
+                    <TableCell className="py-4">
                       <div className="flex flex-col gap-0.5">
-                        <span className="font-medium tabular-nums text-sm text-foreground">
+                        <span className="font-bold tabular-nums text-sm text-foreground">
                           {currencySymbols[sub.currency]}
                           {sub.amount.toFixed(2)}
                         </span>
@@ -133,30 +126,30 @@ export function SubscriptionTable({
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="py-3.5">
-                      <span className="text-sm text-foreground">
+                    <TableCell className="py-4">
+                      <span className={`text-sm font-medium ${daysUntil <= 3 ? "text-amber-600" : "text-foreground"}`}>
                         {formatDaysUntil(daysUntil)}
                       </span>
                     </TableCell>
-                    <TableCell className="py-3.5">
+                    <TableCell className="py-4">
                       <span className="text-sm text-muted-foreground">
                         {subscriptionCategoryLabels[sub.category]}
                       </span>
                     </TableCell>
-                    <TableCell className="py-3.5">
+                    <TableCell className="py-4">
                       <Badge
                         variant="outline"
-                        className={`text-xs font-medium transition-colors ${statusColors[sub.status]}`}
+                        className={`text-xs font-semibold transition-colors ${statusColors[sub.status]}`}
                       >
                         {subscriptionStatusLabels[sub.status]}
                       </Badge>
                     </TableCell>
-                    <TableCell className="py-3.5">
+                    <TableCell className="py-4">
                       <div className="flex gap-1 opacity-0 transition-opacity group-hover:opacity-100">
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="h-7 w-7 rounded-md hover:bg-accent/50 transition-colors"
+                          className="h-7 w-7 rounded-lg hover:bg-accent/50 transition-colors"
                           onClick={() => setEditingSubscription(sub)}
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -164,7 +157,7 @@ export function SubscriptionTable({
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="h-7 w-7 rounded-md text-destructive hover:bg-destructive/10 transition-colors"
+                          className="h-7 w-7 rounded-lg text-destructive hover:bg-destructive/10 transition-colors"
                           onClick={() => handleDelete(sub.id, sub.name)}
                         >
                           <Trash2 className="h-3.5 w-3.5" />

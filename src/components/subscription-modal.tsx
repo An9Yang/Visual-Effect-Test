@@ -1,14 +1,7 @@
 /**
- * 订阅表单模态框组件 - Notion 风格
- * 
+ * 订阅表单模态框组件
+ *
  * 用于新增和编辑订阅的交互界面
- * 
- * 特性：
- * - Notion 风格的简洁模态框
- * - 使用 react-hook-form + Zod 验证
- * - 支持创建和编辑两种模式
- * - 白色输入框背景
- * - 实时验证反馈
  */
 
 import { useForm } from "react-hook-form";
@@ -132,27 +125,27 @@ export function SubscriptionModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[500px] bg-card border-border rounded-lg">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-semibold text-foreground">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[500px] bg-card border-border/50 rounded-2xl shadow-2xl">
+        <DialogHeader className="-mx-6 -mt-6 mb-2 rounded-t-2xl border-b border-border/50 bg-gradient-to-r from-primary/5 to-transparent px-6 py-5">
+          <DialogTitle className="text-xl font-bold text-foreground">
             {isEditing ? "编辑订阅服务" : "添加新的订阅服务"}
           </DialogTitle>
         </DialogHeader>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-2">
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-foreground">
+                  <FormLabel className="text-sm font-semibold text-foreground">
                     服务名称 *
                   </FormLabel>
                   <FormControl>
-                    <Input 
-                      placeholder="如：Netflix、ChatGPT Plus" 
-                      className="h-9 bg-input border-border text-sm focus-visible:ring-1 focus-visible:ring-ring"
-                      {...field} 
+                    <Input
+                      placeholder="如：Netflix、ChatGPT Plus"
+                      className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary/40"
+                      {...field}
                     />
                   </FormControl>
                   <FormMessage />
@@ -165,13 +158,13 @@ export function SubscriptionModal({
               name="website"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-foreground">
+                  <FormLabel className="text-sm font-semibold text-foreground">
                     服务官网
                   </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="https://example.com"
-                      className="h-9 bg-input border-border text-sm focus-visible:ring-1 focus-visible:ring-ring"
+                      className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary/40"
                       {...field}
                       value={field.value || ""}
                     />
@@ -187,7 +180,7 @@ export function SubscriptionModal({
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium text-foreground">
+                    <FormLabel className="text-sm font-semibold text-foreground">
                       金额 *
                     </FormLabel>
                     <FormControl>
@@ -195,7 +188,7 @@ export function SubscriptionModal({
                         type="number"
                         step="0.01"
                         placeholder="0.00"
-                        className="h-9 bg-input border-border text-sm focus-visible:ring-1 focus-visible:ring-ring"
+                        className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary/40"
                         {...field}
                         onChange={(e) =>
                           field.onChange(parseFloat(e.target.value))
@@ -212,7 +205,7 @@ export function SubscriptionModal({
                 name="currency"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium text-foreground">
+                    <FormLabel className="text-sm font-semibold text-foreground">
                       币种 *
                     </FormLabel>
                     <Select
@@ -220,7 +213,7 @@ export function SubscriptionModal({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="h-9 bg-input border-border text-sm">
+                        <SelectTrigger className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm">
                           <SelectValue />
                         </SelectTrigger>
                       </FormControl>
@@ -243,7 +236,7 @@ export function SubscriptionModal({
               name="billingCycle"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-foreground">
+                  <FormLabel className="text-sm font-semibold text-foreground">
                     付费周期 *
                   </FormLabel>
                   <Select
@@ -251,7 +244,7 @@ export function SubscriptionModal({
                     defaultValue={field.value}
                   >
                     <FormControl>
-                      <SelectTrigger className="h-9 bg-input border-border text-sm">
+                      <SelectTrigger className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm">
                         <SelectValue />
                       </SelectTrigger>
                     </FormControl>
@@ -273,14 +266,14 @@ export function SubscriptionModal({
               name="firstBillingDate"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-foreground">
+                  <FormLabel className="text-sm font-semibold text-foreground">
                     首次扣费日期 *
                   </FormLabel>
                   <FormControl>
-                    <Input 
-                      type="date" 
-                      className="h-9 bg-input border-border text-sm focus-visible:ring-1 focus-visible:ring-ring"
-                      {...field} 
+                    <Input
+                      type="date"
+                      className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary/40"
+                      {...field}
                     />
                   </FormControl>
                   <FormMessage />
@@ -294,7 +287,7 @@ export function SubscriptionModal({
                 name="category"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium text-foreground">
+                    <FormLabel className="text-sm font-semibold text-foreground">
                       分类 *
                     </FormLabel>
                     <Select
@@ -302,7 +295,7 @@ export function SubscriptionModal({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="h-9 bg-input border-border text-sm">
+                        <SelectTrigger className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm">
                           <SelectValue />
                         </SelectTrigger>
                       </FormControl>
@@ -326,7 +319,7 @@ export function SubscriptionModal({
                 name="status"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium text-foreground">
+                    <FormLabel className="text-sm font-semibold text-foreground">
                       状态 *
                     </FormLabel>
                     <Select
@@ -334,7 +327,7 @@ export function SubscriptionModal({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="h-9 bg-input border-border text-sm">
+                        <SelectTrigger className="h-10 rounded-xl bg-muted/30 border-border/50 text-sm">
                           <SelectValue />
                         </SelectTrigger>
                       </FormControl>
@@ -359,13 +352,13 @@ export function SubscriptionModal({
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-foreground">
+                  <FormLabel className="text-sm font-semibold text-foreground">
                     备注
                   </FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="记录一些说明或提醒"
-                      className="bg-input border-border text-sm resize-none focus-visible:ring-1 focus-visible:ring-ring"
+                      className="rounded-xl bg-muted/30 border-border/50 text-sm resize-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary/40"
                       rows={3}
                       {...field}
                       value={field.value || ""}
@@ -380,14 +373,14 @@ export function SubscriptionModal({
               <Button
                 type="button"
                 variant="outline"
-                className="h-9 border-border hover:bg-accent/30 text-sm"
+                className="h-10 rounded-xl border-border/50 hover:bg-accent/50 text-sm"
                 onClick={() => onOpenChange(false)}
               >
                 取消
               </Button>
               <Button
                 type="submit"
-                className="h-9 bg-primary text-primary-foreground hover:bg-primary/90 px-5 text-sm font-medium"
+                className="h-10 rounded-xl bg-gradient-to-r from-primary to-purple-500 text-white px-6 text-sm font-semibold shadow-md shadow-primary/20 hover:shadow-lg hover:brightness-110 transition-all"
                 disabled={createMutation.isPending || updateMutation.isPending}
               >
                 {isEditing ? "保存" : "添加"}

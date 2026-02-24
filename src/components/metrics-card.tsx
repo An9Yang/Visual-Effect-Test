@@ -1,16 +1,10 @@
 /**
- * 财务指标卡片组件 - Notion 风格
- * 
+ * 财务指标卡片组件
+ *
  * 用于仪表盘顶部展示关键指标：
  * - 月度支出总览
  * - 订阅资产盘点
  * - 近期续费预警
- * 
- * 特性：
- * - Notion 风格的简洁卡片
- * - 浅色次级颜色区分类型
- * - 微妙的边框和阴影
- * - 大号数字突出关键指标
  */
 
 import { type LucideIcon } from "lucide-react";
@@ -24,21 +18,21 @@ interface MetricsCardProps {
 }
 
 const variantStyles = {
-  default: "bg-card hover:shadow-[0px_4px_18px_rgba(0,0,0,0.04),0px_2px_7px_rgba(0,0,0,0.02)]",
-  primary: "bg-info hover:shadow-[0px_4px_18px_rgba(0,0,0,0.04),0px_2px_7px_rgba(0,0,0,0.02)]",
-  warning: "bg-warning hover:shadow-[0px_4px_18px_rgba(0,0,0,0.04),0px_2px_7px_rgba(0,0,0,0.02)]",
+  default: "bg-card border-border/50 shadow-[var(--shadow-md)]",
+  primary: "bg-gradient-to-br from-primary/5 to-purple-500/5 border-primary/15 shadow-[var(--shadow-md)]",
+  warning: "bg-gradient-to-br from-amber-500/5 to-orange-500/5 border-amber-500/15 shadow-[var(--shadow-md)]",
 };
 
 const iconContainerStyles = {
-  default: "bg-neutral",
-  primary: "bg-primary/10",
-  warning: "bg-warning/60",
+  default: "bg-muted",
+  primary: "bg-gradient-to-br from-primary to-purple-500 shadow-md shadow-primary/20",
+  warning: "bg-gradient-to-br from-amber-500 to-orange-500 shadow-md shadow-amber-500/20",
 };
 
 const iconStyles = {
-  default: "text-foreground/50",
-  primary: "text-primary",
-  warning: "text-warning-foreground",
+  default: "text-muted-foreground",
+  primary: "text-white",
+  warning: "text-white",
 };
 
 export function MetricsCard({
@@ -50,14 +44,14 @@ export function MetricsCard({
 }: MetricsCardProps) {
   return (
     <div
-      className={`rounded-lg border border-border p-6 transition-all duration-200 ${variantStyles[variant]}`}
+      className={`rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] ${variantStyles[variant]}`}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
-          <p className="text-sm font-normal text-muted-foreground">
+          <p className="text-sm font-medium text-muted-foreground">
             {title}
           </p>
-          <p className="mt-3 text-[32px] font-semibold tabular-nums leading-tight tracking-tight text-foreground">
+          <p className="mt-3 text-[36px] font-extrabold tabular-nums leading-tight tracking-tight text-foreground">
             {value}
           </p>
           {subtitle && (
@@ -66,7 +60,7 @@ export function MetricsCard({
             </p>
           )}
         </div>
-        <div className={`rounded-md p-2 ${iconContainerStyles[variant]}`}>
+        <div className={`rounded-xl p-2.5 ${iconContainerStyles[variant]}`}>
           <Icon className={`h-5 w-5 ${iconStyles[variant]}`} />
         </div>
       </div>
