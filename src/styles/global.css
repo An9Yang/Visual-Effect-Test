@@ -41,91 +41,131 @@
 }
 
 :root {
-  /* Notion Design System - Clean & Professional */
-  --radius: 0.5rem; /* 8px - Notion standard radius */
-  
-  /* Primary Colors - Notion Clean White */
-  --background: oklch(0.9686 0.0039 85.87);     /* #f6f5f4 - Notion gray background */
-  --foreground: oklch(0.0 0 0);                 /* #000000 - Strong black text (92% opacity) */
-  --card: oklch(1.0 0 0);                       /* #ffffff - Pure white cards */
-  --card-foreground: oklch(0.0 0 0);
-  
-  /* Popover */
-  --popover: oklch(1.0 0 0);
-  --popover-foreground: oklch(0.0 0 0);
-  
-  /* Primary Action - Notion Blue */
-  --primary: oklch(0.5373 0.1647 248.05);       /* #0075de - Notion blue */
-  --primary-foreground: oklch(1.0 0 0);         /* #ffffff */
-  
-  /* Secondary - Light Gray Background */
-  --secondary: oklch(0.9490 0.0078 85.87);      /* #f0eee6 - Light neutral surface */
-  --secondary-foreground: oklch(0.2353 0 0);    /* Dark gray text */
-  
-  /* Muted Tones */
-  --muted: oklch(0.9686 0.0039 85.87);          /* #f6f5f4 - Same as background */
-  --muted-foreground: oklch(0.4706 0 0);        /* rgba(0,0,0,0.5) - Muted text */
-  
-  /* Accent - Light Blue (Secondary Color) */
-  --accent: oklch(0.9647 0.0196 248.05);        /* #f2f9ff - Light blue background */
-  --accent-foreground: oklch(0.5373 0.1647 248.05); /* #0075de - Blue text */
-  
-  /* Status Colors with Light Backgrounds */
-  --destructive: oklch(0.6196 0.1765 27.33);    /* #f77463 - Soft red */
-  --destructive-foreground: oklch(1.0 0 0);
-  
-  --success: oklch(0.6471 0.1373 142.50);       /* Green */
-  --success-foreground: oklch(1.0 0 0);
-  
-  --warning: oklch(0.9098 0.0784 85.87);        /* #fff5e0 - Light yellow */
-  --warning-foreground: oklch(0.3922 0.0784 85.87); /* Dark yellow text */
-  
-  --info: oklch(0.9647 0.0196 248.05);          /* #f2f9ff - Light blue */
-  --info-foreground: oklch(0.5373 0.1647 248.05);
-  
-  --neutral: oklch(0.9333 0.0024 85.87);        /* #e9e8e6 - Neutral gray */
-  --neutral-foreground: oklch(0.2353 0 0);
-  
-  /* Borders and Inputs */
-  --border: oklch(0.8980 0.0039 85.87);         /* rgba(0,0,0,0.1) - Notion border */
-  --input: oklch(1.0 0 0);                      /* White input background */
-  --ring: oklch(0.5373 0.1647 248.05);          /* Blue focus ring */
+  /* Premium SaaS Design System - Sleek & Modern */
+  --radius: 0.75rem;
+  /* 12px for softer, more modern rounded corners */
+
+  /* Light Theme - Clean, high contrast with subtle cool tones */
+  --background: oklch(0.985 0.001 264);
+  /* #fafafa - pure clean background */
+  --foreground: oklch(0.141 0.005 285);
+  /* #1a1a1a - deep text */
+  --card: oklch(1 0 0);
+  /* pure white cards */
+  --card-foreground: oklch(0.141 0.005 285);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.141 0.005 285);
+
+  /* Primary - Vibrant Indigo/Violet */
+  --primary: oklch(0.488 0.243 264.3);
+  /* #4f46e5 - Indigo 600 */
+  --primary-foreground: oklch(0.985 0 0);
+  /* white */
+
+  /* Secondary - Soft interactive surfaces */
+  --secondary: oklch(0.967 0.001 264);
+  /* #f4f4f5 - Zinc 100 */
+  --secondary-foreground: oklch(0.208 0.005 285);
+  /* #27272a - Zinc 800 */
+
+  /* Muted - Subtle text and backgrounds */
+  --muted: oklch(0.967 0.001 264);
+  --muted-foreground: oklch(0.551 0.003 285);
+  /* #71717a - Zinc 500 */
+
+  /* Accent - Brand pop (Cyan/Teal tint for modern feel) */
+  --accent: oklch(0.95 0.02 240);
+  --accent-foreground: oklch(0.488 0.243 264.3);
+
+  /* Status Colors */
+  --destructive: oklch(0.577 0.245 27.325);
+  /* #ef4444 - Red 500 */
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --success: oklch(0.627 0.175 149.5);
+  /* #10b981 - Emerald 500 */
+  --success-foreground: oklch(0.985 0 0);
+
+  --warning: oklch(0.769 0.188 70.08);
+  /* #f59e0b - Amber 500 */
+  --warning-foreground: oklch(0.141 0 0);
+
+  --info: oklch(0.609 0.126 221.7);
+  /* #0ea5e9 - Sky 500 */
+  --info-foreground: oklch(0.985 0 0);
+
+  --neutral: oklch(0.92 0.005 285);
+  --neutral-foreground: oklch(0.3 0 0);
+
+  /* Borders / Inputs */
+  --border: oklch(0.92 0.005 285);
+  /* #e4e4e7 - Zinc 200 */
+  --input: oklch(0.92 0.005 285);
+  --ring: oklch(0.488 0.243 264.3);
+  /* Indigo 600 ring */
 }
 
 .dark {
-  --background: oklch(0.1765 0.0039 286.38);
-  --foreground: oklch(0.9804 0 0);
-  --card: oklch(0.2196 0.0039 286.38);
-  --card-foreground: oklch(0.9804 0 0);
-  --popover: oklch(0.2196 0.0039 286.38);
-  --popover-foreground: oklch(0.9804 0 0);
-  --primary: oklch(0.6275 0.1647 248.05);
-  --primary-foreground: oklch(1.0 0 0);
-  --secondary: oklch(0.3137 0.0078 85.87);
-  --secondary-foreground: oklch(0.9804 0 0);
-  --muted: oklch(0.2549 0.0039 286.38);
-  --muted-foreground: oklch(0.6275 0.0078 286.38);
-  --accent: oklch(0.2941 0.0196 248.05);
-  --accent-foreground: oklch(0.8039 0.1647 248.05);
-  --destructive: oklch(0.5686 0.1765 27.33);
-  --destructive-foreground: oklch(0.9804 0 0);
-  --success: oklch(0.5686 0.1373 142.50);
-  --success-foreground: oklch(0.9804 0 0);
-  --warning: oklch(0.7255 0.0784 85.87);
-  --warning-foreground: oklch(0.2196 0.0039 286.38);
-  --info: oklch(0.2941 0.0196 248.05);
-  --info-foreground: oklch(0.8039 0.1647 248.05);
-  --neutral: oklch(0.3137 0.0024 85.87);
-  --neutral-foreground: oklch(0.9804 0 0);
-  --border: oklch(0.3137 0.0039 286.38);
-  --input: oklch(0.2549 0.0039 286.38);
-  --ring: oklch(0.6275 0.1647 248.05);
+  /* Dark Theme - Deep space, sleek & glowing */
+  --background: oklch(0.14 0.005 285);
+  /* #1c1c1f - Midnight dark */
+  --foreground: oklch(0.985 0 0);
+  /* white text */
+
+  --card: oklch(0.18 0.005 285);
+  /* #27272a - Elevated surface */
+  --card-foreground: oklch(0.985 0 0);
+
+  --popover: oklch(0.18 0.005 285);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Primary - Glowing Violet/Indigo */
+  --primary: oklch(0.65 0.22 264);
+  /* Lighter Indigo for dark mode visibility */
+  --primary-foreground: oklch(0.14 0 0);
+  /* dark text on primary button */
+
+  /* Secondary */
+  --secondary: oklch(0.22 0.008 285);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  /* Muted */
+  --muted: oklch(0.22 0.008 285);
+  --muted-foreground: oklch(0.7 0.005 285);
+
+  /* Accent */
+  --accent: oklch(0.25 0.02 264);
+  /* Subtle indigo tint */
+  --accent-foreground: oklch(0.85 0.1 264);
+
+  /* Status */
+  --destructive: oklch(0.6 0.2 27);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --success: oklch(0.65 0.15 150);
+  --success-foreground: oklch(0.14 0 0);
+
+  --warning: oklch(0.8 0.15 75);
+  --warning-foreground: oklch(0.14 0 0);
+
+  --info: oklch(0.65 0.12 225);
+  --info-foreground: oklch(0.14 0 0);
+
+  --neutral: oklch(0.2 0.005 285);
+  --neutral-foreground: oklch(0.985 0 0);
+
+  /* Borders / Inputs */
+  --border: oklch(0.25 0.005 285);
+  --input: oklch(0.25 0.005 285);
+  --ring: oklch(0.65 0.22 264);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica", "Arial", sans-serif;
@@ -133,8 +173,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-semibold;
   }
 }

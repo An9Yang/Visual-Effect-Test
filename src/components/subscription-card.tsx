@@ -33,9 +33,9 @@ interface SubscriptionCardProps {
 }
 
 const statusColors = {
-  active: "bg-success/20 text-success hover:bg-success/30 border-success/30",
-  cancelled: "bg-neutral text-neutral-foreground hover:bg-neutral/80 border-border",
-  trial: "bg-warning text-warning-foreground hover:bg-warning/90 border-warning/50",
+  active: "bg-success/10 text-success border-success/20 hover:bg-success/20",
+  cancelled: "bg-white/5 text-muted-foreground border-white/10 hover:bg-white/10",
+  trial: "bg-warning/10 text-warning border-warning/20 hover:bg-warning/20",
 };
 
 export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
@@ -66,11 +66,14 @@ export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
 
   return (
     <>
-      <div className="rounded-lg border border-border bg-card p-5 shadow-[0px_3px_9px_rgba(0,0,0,0.03)] hover:shadow-[0px_4px_18px_rgba(0,0,0,0.04),0px_2px_7px_rgba(0,0,0,0.02)] transition-all duration-200">
-        <div className="flex items-start justify-between gap-3">
+      <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.1)] transition-all duration-300 hover:border-primary/30 hover:bg-white/10 hover:shadow-[0_8px_30px_rgba(79,70,229,0.15)]">
+        {/* Subtle Glow on Hover */}
+        <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-primary/10 blur-[50px] opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none" />
+
+        <div className="relative z-10 flex items-start justify-between gap-4">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="font-medium text-base truncate text-foreground">
+              <h3 className="font-semibold text-lg truncate text-foreground tracking-tight">
                 {subscription.name}
               </h3>
               {subscription.website && (
@@ -78,59 +81,68 @@ export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
                   href={subscription.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0"
+                  className="shrink-0 p-1 rounded-md hover:bg-white/10 transition-colors"
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-muted-foreground hover:text-foreground transition-colors" />
+                  <ExternalLink className="h-4 w-4 text-muted-foreground hover:text-primary transition-colors" />
                 </a>
               )}
             </div>
-            <div className="mt-3 flex items-baseline gap-1.5">
-              <span className="text-[28px] font-semibold tabular-nums leading-none text-foreground">
+            <div className="mt-4 flex items-baseline gap-1.5">
+              <span className="text-3xl font-bold tabular-nums leading-none text-foreground drop-shadow-sm">
                 {currencySymbols[subscription.currency]}
                 {subscription.amount.toFixed(2)}
               </span>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm font-medium text-muted-foreground/80">
                 / {billingCycleLabels[subscription.billingCycle]}
               </span>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              下次扣费：{formatDaysUntil(daysUntil)}
-            </p>
-            <div className="mt-3 flex gap-2">
-              <Badge variant="outline" className="text-xs font-medium border-border">
+
+            <div className="mt-4 flex items-center gap-2 bg-black/20 rounded-lg py-2 px-3 border border-white/5 w-fit">
+              <span className="text-xs text-muted-foreground">下次扣费:</span>
+              <span className={`text-sm font-semibold tabular-nums ${daysUntil <= 7 ? 'text-warning drop-shadow-[0_0_8px_rgba(245,158,11,0.5)]' : 'text-foreground'}`}>
+                {formatDaysUntil(daysUntil)}
+              </span>
+            </div>
+
+            <div className="mt-5 flex gap-2">
+              <Badge variant="outline" className="text-xs font-medium border-white/10 bg-black/40 text-muted-foreground backdrop-blur-sm">
                 {subscriptionCategoryLabels[subscription.category]}
               </Badge>
               <Badge
                 variant="outline"
-                className={`text-xs font-medium transition-colors ${statusColors[subscription.status]}`}
+                className={`text-xs font-medium transition-colors backdrop-blur-sm ${statusColors[subscription.status]}`}
               >
                 {subscriptionStatusLabels[subscription.status]}
               </Badge>
             </div>
           </div>
-          <div className="flex flex-col gap-1 shrink-0">
+
+          <div className="flex flex-col gap-2 shrink-0 opacity-80 transition-opacity group-hover:opacity-100">
             <Button
               size="icon"
               variant="ghost"
-              className="h-7 w-7 rounded-md hover:bg-accent/50 transition-colors"
+              className="h-8 w-8 rounded-lg border border-transparent hover:border-white/10 hover:bg-white/10 transition-all text-muted-foreground hover:text-primary"
               onClick={() => setIsEditing(true)}
             >
-              <Pencil className="h-3.5 w-3.5" />
+              <Pencil className="h-4 w-4" />
             </Button>
             <Button
               size="icon"
               variant="ghost"
-              className="h-7 w-7 rounded-md text-destructive hover:bg-destructive/10 transition-colors"
+              className="h-8 w-8 rounded-lg border border-transparent hover:border-destructive/20 hover:bg-destructive/10 transition-all text-muted-foreground hover:text-destructive"
               onClick={handleDelete}
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-4 w-4" />
             </Button>
           </div>
         </div>
+
         {subscription.notes && (
-          <p className="mt-4 text-sm text-muted-foreground border-t border-border pt-4">
-            {subscription.notes}
-          </p>
+          <div className="relative z-10 mt-5 pt-4 border-t border-white/5">
+            <p className="text-sm text-muted-foreground/80 leading-relaxed bg-black/20 rounded-lg p-3 border border-white/5">
+              {subscription.notes}
+            </p>
+          </div>
         )}
       </div>
 

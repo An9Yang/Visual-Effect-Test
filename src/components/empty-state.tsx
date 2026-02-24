@@ -39,18 +39,19 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className="flex min-h-[480px] items-center justify-center rounded-lg border border-border bg-card/50 px-6 py-20 shadow-[0px_3px_9px_rgba(0,0,0,0.03)] animate-in fade-in slide-in-from-bottom-4 duration-500"
+      className="flex min-h-[480px] items-center justify-center rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md px-6 py-20 shadow-[0_8px_30px_rgb(0,0,0,0.12)] animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden"
     >
-      <div className="mx-auto max-w-md text-center">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
+      <div className="mx-auto max-w-md text-center relative z-10">
         {/* 图标 */}
         {showIcon && (
           <div className="mb-6 inline-flex items-center justify-center animate-in zoom-in-95 duration-500 delay-100">
             <div className="relative">
               {/* 背景光晕 */}
-              <div className="absolute inset-0 rounded-full bg-primary/10 blur-2xl" />
+              <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl" />
               {/* 图标容器 */}
-              <div className="relative rounded-2xl bg-primary/5 p-5 ring-1 ring-primary/10">
-                <Icon className="h-12 w-12 text-primary" strokeWidth={1.5} />
+              <div className="relative rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 shadow-[0_0_20px_rgba(79,70,229,0.2)]">
+                <Icon className="h-12 w-12 text-primary drop-shadow-sm" strokeWidth={1.5} />
               </div>
             </div>
           </div>
@@ -58,39 +59,42 @@ export function EmptyState({
 
         {/* 标题 */}
         <h3
-          className="text-xl font-semibold text-foreground animate-in fade-in slide-in-from-bottom-2 duration-500 delay-200"
+          className="text-2xl font-bold tracking-tight text-foreground animate-in fade-in slide-in-from-bottom-2 duration-500 delay-200"
         >
           {title}
         </h3>
 
         {/* 描述 */}
         <p
-          className="mt-3 text-sm leading-relaxed text-muted-foreground animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300"
+          className="mt-4 text-sm leading-relaxed text-muted-foreground/80 animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300"
         >
           {description}
         </p>
 
         {/* CTA 按钮 */}
         {onAction && (
-          <div className="mt-8 animate-in fade-in slide-in-from-bottom-2 duration-500 delay-[400ms]">
+          <div className="mt-10 animate-in fade-in slide-in-from-bottom-2 duration-500 delay-[400ms]">
             <Button
               onClick={onAction}
               size="lg"
-              className="h-11 bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90 hover:shadow-md transition-all duration-200"
+              className="group relative overflow-hidden h-12 rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-lg hover:scale-105 transition-all duration-300"
             >
-              <Plus className="mr-2 h-4 w-4" />
-              {actionLabel}
+              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+              <span className="relative flex items-center gap-2">
+                <Plus className="h-4 w-4" />
+                {actionLabel}
+              </span>
             </Button>
           </div>
         )}
 
         {/* 装饰元素：小提示 */}
         <div
-          className="mt-8 flex items-center justify-center gap-2 text-xs text-muted-foreground/70 animate-in fade-in duration-700 delay-[600ms]"
+          className="mt-10 flex items-center justify-center gap-2 text-xs font-medium text-muted-foreground/60 animate-in fade-in duration-700 delay-[600ms]"
         >
-          <div className="h-1 w-1 rounded-full bg-muted-foreground/30" />
-          <span>支持多币种、多周期管理</span>
-          <div className="h-1 w-1 rounded-full bg-muted-foreground/30" />
+          <div className="h-1 w-1 rounded-full bg-primary/50" />
+          <span>AI 洞察 · 智能拦截 · 数据本地化</span>
+          <div className="h-1 w-1 rounded-full bg-primary/50" />
         </div>
       </div>
     </div>
@@ -111,26 +115,27 @@ export function EmptySearchResult({
 }) {
   return (
     <div
-      className="flex min-h-[320px] items-center justify-center rounded-lg border border-border bg-card px-6 py-16 text-center animate-in fade-in duration-300"
+      className="flex min-h-[320px] items-center justify-center rounded-2xl border border-white/10 bg-black/20 backdrop-blur-md px-6 py-16 text-center animate-in fade-in duration-300 relative overflow-hidden"
     >
-      <div className="max-w-md">
-        <div className="mb-4 inline-flex rounded-xl bg-neutral/30 p-4">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-white/5 rounded-full blur-[60px] pointer-events-none" />
+      <div className="max-w-md relative z-10">
+        <div className="mb-6 inline-flex rounded-2xl bg-white/5 border border-white/10 p-4 shadow-sm">
           <Package className="h-8 w-8 text-muted-foreground/60" strokeWidth={1.5} />
         </div>
-        <h3 className="text-base font-medium text-foreground">
-          没有找到匹配的订阅
+        <h3 className="text-lg font-bold tracking-tight text-foreground">
+          未命中检索结果
         </h3>
-        <p className="mt-2 text-sm text-muted-foreground">
-          尝试搜索其他关键词，或清除筛选条件查看全部订阅
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground/80">
+          没有找到与 <span className="font-medium text-foreground bg-white/10 px-1.5 py-0.5 rounded-md">"{searchQuery}"</span> 匹配的资产条目。<br />请尝试其他描述或重置过滤条件。
         </p>
         {onClear && (
           <Button
             variant="outline"
             size="sm"
             onClick={onClear}
-            className="mt-6 h-9 border-border text-sm hover:bg-accent/50"
+            className="mt-8 h-10 rounded-full border-white/10 bg-white/5 backdrop-blur-sm px-6 hover:bg-white/10 transition-colors"
           >
-            清除筛选
+            重置过滤条件
           </Button>
         )}
       </div>
