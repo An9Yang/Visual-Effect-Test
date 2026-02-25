@@ -41,85 +41,85 @@
 }
 
 :root {
-  /* Notion Design System - Clean & Professional */
-  --radius: 0.5rem; /* 8px - Notion standard radius */
-  
-  /* Primary Colors - Notion Clean White */
-  --background: oklch(0.9686 0.0039 85.87);     /* #f6f5f4 - Notion gray background */
-  --foreground: oklch(0.0 0 0);                 /* #000000 - Strong black text (92% opacity) */
-  --card: oklch(1.0 0 0);                       /* #ffffff - Pure white cards */
-  --card-foreground: oklch(0.0 0 0);
-  
+  /* Warm Editorial — Cream & Amber */
+  --radius: 0.75rem;
+
+  /* Surfaces */
+  --background: oklch(0.975 0.007 85);            /* warm ivory cream */
+  --foreground: oklch(0.15 0.02 55);              /* warm dark brown */
+  --card: oklch(0.993 0.004 85);                  /* warm white with cream trace */
+  --card-foreground: oklch(0.15 0.02 55);
+
   /* Popover */
-  --popover: oklch(1.0 0 0);
-  --popover-foreground: oklch(0.0 0 0);
-  
-  /* Primary Action - Notion Blue */
-  --primary: oklch(0.5373 0.1647 248.05);       /* #0075de - Notion blue */
-  --primary-foreground: oklch(1.0 0 0);         /* #ffffff */
-  
-  /* Secondary - Light Gray Background */
-  --secondary: oklch(0.9490 0.0078 85.87);      /* #f0eee6 - Light neutral surface */
-  --secondary-foreground: oklch(0.2353 0 0);    /* Dark gray text */
-  
-  /* Muted Tones */
-  --muted: oklch(0.9686 0.0039 85.87);          /* #f6f5f4 - Same as background */
-  --muted-foreground: oklch(0.4706 0 0);        /* rgba(0,0,0,0.5) - Muted text */
-  
-  /* Accent - Light Blue (Secondary Color) */
-  --accent: oklch(0.9647 0.0196 248.05);        /* #f2f9ff - Light blue background */
-  --accent-foreground: oklch(0.5373 0.1647 248.05); /* #0075de - Blue text */
-  
-  /* Status Colors with Light Backgrounds */
-  --destructive: oklch(0.6196 0.1765 27.33);    /* #f77463 - Soft red */
-  --destructive-foreground: oklch(1.0 0 0);
-  
-  --success: oklch(0.6471 0.1373 142.50);       /* Green */
-  --success-foreground: oklch(1.0 0 0);
-  
-  --warning: oklch(0.9098 0.0784 85.87);        /* #fff5e0 - Light yellow */
-  --warning-foreground: oklch(0.3922 0.0784 85.87); /* Dark yellow text */
-  
-  --info: oklch(0.9647 0.0196 248.05);          /* #f2f9ff - Light blue */
-  --info-foreground: oklch(0.5373 0.1647 248.05);
-  
-  --neutral: oklch(0.9333 0.0024 85.87);        /* #e9e8e6 - Neutral gray */
-  --neutral-foreground: oklch(0.2353 0 0);
-  
-  /* Borders and Inputs */
-  --border: oklch(0.8980 0.0039 85.87);         /* rgba(0,0,0,0.1) - Notion border */
-  --input: oklch(1.0 0 0);                      /* White input background */
-  --ring: oklch(0.5373 0.1647 248.05);          /* Blue focus ring */
+  --popover: oklch(0.993 0.004 85);
+  --popover-foreground: oklch(0.15 0.02 55);
+
+  /* Primary — Warm charcoal-brown */
+  --primary: oklch(0.22 0.02 55);
+  --primary-foreground: oklch(0.97 0.005 85);
+
+  /* Secondary — Warm light taupe */
+  --secondary: oklch(0.955 0.008 75);
+  --secondary-foreground: oklch(0.28 0.02 55);
+
+  /* Muted — Warm taupe */
+  --muted: oklch(0.955 0.006 80);
+  --muted-foreground: oklch(0.48 0.02 60);
+
+  /* Accent — Amber gold */
+  --accent: oklch(0.945 0.04 80);
+  --accent-foreground: oklch(0.35 0.08 65);
+
+  /* Status */
+  --destructive: oklch(0.55 0.20 28);
+  --destructive-foreground: oklch(0.97 0 0);
+
+  --success: oklch(0.72 0.14 80);                /* amber gold */
+  --success-foreground: oklch(0.25 0.06 65);
+
+  --warning: oklch(0.78 0.12 65);                /* warm burnt orange */
+  --warning-foreground: oklch(0.30 0.06 55);
+
+  --info: oklch(0.945 0.04 80);
+  --info-foreground: oklch(0.35 0.08 65);
+
+  --neutral: oklch(0.925 0.005 75);
+  --neutral-foreground: oklch(0.28 0.02 55);
+
+  /* Borders & Inputs */
+  --border: oklch(0.915 0.006 80);
+  --input: oklch(0.993 0.004 85);
+  --ring: oklch(0.72 0.14 80);
 }
 
 .dark {
-  --background: oklch(0.1765 0.0039 286.38);
-  --foreground: oklch(0.9804 0 0);
-  --card: oklch(0.2196 0.0039 286.38);
-  --card-foreground: oklch(0.9804 0 0);
-  --popover: oklch(0.2196 0.0039 286.38);
-  --popover-foreground: oklch(0.9804 0 0);
-  --primary: oklch(0.6275 0.1647 248.05);
-  --primary-foreground: oklch(1.0 0 0);
-  --secondary: oklch(0.3137 0.0078 85.87);
-  --secondary-foreground: oklch(0.9804 0 0);
-  --muted: oklch(0.2549 0.0039 286.38);
-  --muted-foreground: oklch(0.6275 0.0078 286.38);
-  --accent: oklch(0.2941 0.0196 248.05);
-  --accent-foreground: oklch(0.8039 0.1647 248.05);
-  --destructive: oklch(0.5686 0.1765 27.33);
-  --destructive-foreground: oklch(0.9804 0 0);
-  --success: oklch(0.5686 0.1373 142.50);
-  --success-foreground: oklch(0.9804 0 0);
-  --warning: oklch(0.7255 0.0784 85.87);
-  --warning-foreground: oklch(0.2196 0.0039 286.38);
-  --info: oklch(0.2941 0.0196 248.05);
-  --info-foreground: oklch(0.8039 0.1647 248.05);
-  --neutral: oklch(0.3137 0.0024 85.87);
-  --neutral-foreground: oklch(0.9804 0 0);
-  --border: oklch(0.3137 0.0039 286.38);
-  --input: oklch(0.2549 0.0039 286.38);
-  --ring: oklch(0.6275 0.1647 248.05);
+  --background: oklch(0.12 0.015 55);
+  --foreground: oklch(0.93 0.005 80);
+  --card: oklch(0.16 0.015 55);
+  --card-foreground: oklch(0.93 0.005 80);
+  --popover: oklch(0.16 0.015 55);
+  --popover-foreground: oklch(0.93 0.005 80);
+  --primary: oklch(0.93 0.005 80);
+  --primary-foreground: oklch(0.12 0.015 55);
+  --secondary: oklch(0.20 0.015 55);
+  --secondary-foreground: oklch(0.88 0.005 80);
+  --muted: oklch(0.20 0.01 55);
+  --muted-foreground: oklch(0.55 0.015 65);
+  --accent: oklch(0.24 0.04 75);
+  --accent-foreground: oklch(0.80 0.12 80);
+  --destructive: oklch(0.55 0.20 28);
+  --destructive-foreground: oklch(0.93 0 0);
+  --success: oklch(0.72 0.14 80);
+  --success-foreground: oklch(0.93 0 0);
+  --warning: oklch(0.68 0.10 65);
+  --warning-foreground: oklch(0.15 0.01 55);
+  --info: oklch(0.24 0.04 75);
+  --info-foreground: oklch(0.80 0.12 80);
+  --neutral: oklch(0.24 0 0);
+  --neutral-foreground: oklch(0.88 0 0);
+  --border: oklch(0.24 0.01 55);
+  --input: oklch(0.20 0.01 55);
+  --ring: oklch(0.72 0.14 80);
 }
 
 @layer base {
@@ -129,12 +129,34 @@
   body {
     @apply bg-background text-foreground;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica", "Arial", sans-serif;
-    font-feature-settings: "tnum";
+    font-feature-settings: "tnum", "palt";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.01em;
+    line-height: 1.7;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  h1 {
+    font-family: "Noto Serif SC", Georgia, serif;
+    @apply font-bold;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  h2 {
+    font-family: "Noto Serif SC", Georgia, serif;
     @apply font-semibold;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  h3, h4 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica", sans-serif;
+    @apply font-medium;
+    line-height: 1.35;
+  }
+  h5, h6 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica", sans-serif;
+    @apply font-normal;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
   }
 }

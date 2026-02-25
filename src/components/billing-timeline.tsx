@@ -1,18 +1,3 @@
-/**
- * 近期续费时间轴组件
- * 
- * 展示未来一段时间内的续费计划
- * 
- * Props:
- * - subscriptions: 订阅列表
- * 
- * 特性：
- * - 时间轴可视化
- * - 倒计时显示
- * - 金额展示
- * - Notion 风格设计
- */
-
 import { CalendarDays, Clock } from "lucide-react";
 import type { Subscription } from "@/types/subscription";
 import {
@@ -30,7 +15,7 @@ export function BillingTimeline({ subscriptions }: BillingTimelineProps) {
   if (subscriptions.length === 0) {
     return (
       <div className="flex h-[300px] flex-col items-center justify-center text-center">
-        <CalendarDays className="h-12 w-12 text-muted-foreground/40" />
+        <CalendarDays className="h-10 w-10 text-muted-foreground/40" />
         <p className="mt-4 text-sm text-muted-foreground">
           未来 30 天内没有即将续费的订阅
         </p>
@@ -39,7 +24,7 @@ export function BillingTimeline({ subscriptions }: BillingTimelineProps) {
   }
 
   return (
-    <div className="max-h-[300px] space-y-4 overflow-y-auto pr-2">
+    <div className="max-h-[300px] space-y-3 overflow-y-auto pr-2">
       {subscriptions.map((sub, index) => {
         const daysUntil = getDaysUntilNextBilling(sub.nextBillingDate);
         const isUrgent = daysUntil <= 3;
@@ -47,15 +32,15 @@ export function BillingTimeline({ subscriptions }: BillingTimelineProps) {
         return (
           <div
             key={sub.id}
-            className="group relative flex gap-4 rounded-lg border border-border bg-accent/30 p-4 transition-all hover:bg-accent/50 hover:shadow-sm"
+            className="relative flex gap-4 rounded-lg border border-border bg-accent/10 p-4 transition-colors hover:bg-accent/20"
           >
-            {/* 左侧时间轴点 */}
+            {/* Timeline dot */}
             <div className="flex flex-col items-center">
               <div
                 className={`flex h-8 w-8 items-center justify-center rounded-full ${
                   isUrgent
-                    ? "bg-warning/20 text-warning-foreground"
-                    : "bg-info text-info-foreground"
+                    ? "bg-success/15 text-success"
+                    : "bg-muted text-muted-foreground"
                 }`}
               >
                 <Clock className="h-4 w-4" />
@@ -65,7 +50,7 @@ export function BillingTimeline({ subscriptions }: BillingTimelineProps) {
               )}
             </div>
 
-            {/* 右侧内容 */}
+            {/* Content */}
             <div className="flex-1">
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -75,12 +60,12 @@ export function BillingTimeline({ subscriptions }: BillingTimelineProps) {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-semibold text-foreground">
+                  <p className="font-bold tabular-nums text-foreground">
                     {formatAmount(sub.amount, sub.currency)}
                   </p>
                   <p
                     className={`mt-1 text-xs font-medium ${
-                      isUrgent ? "text-warning-foreground" : "text-muted-foreground"
+                      isUrgent ? "text-success" : "text-muted-foreground"
                     }`}
                   >
                     {formatDaysUntil(daysUntil)}

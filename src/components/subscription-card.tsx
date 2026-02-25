@@ -1,16 +1,3 @@
-/**
- * 订阅卡片组件 - Notion 风格
- * 
- * 移动端展示订阅列表的卡片流
- * 
- * 特性：
- * - Notion 风格的简洁卡片设计
- * - 紧凑但信息完整的布局
- * - 微妙的边框和阴影
- * - 支持编辑和删除操作
- * - 浅色次级颜色标识状态
- */
-
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -24,18 +11,19 @@ import {
   billingCycleLabels,
 } from "@/types/subscription";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { SubscriptionModal } from "./subscription-modal";
 import { getDaysUntilNextBilling, formatDaysUntil } from "@/lib/subscription-utils";
+
+const serif = { fontFamily: '"Noto Serif SC", Georgia, serif' };
 
 interface SubscriptionCardProps {
   subscription: Subscription;
 }
 
-const statusColors = {
-  active: "bg-success/20 text-success hover:bg-success/30 border-success/30",
-  cancelled: "bg-neutral text-neutral-foreground hover:bg-neutral/80 border-border",
-  trial: "bg-warning text-warning-foreground hover:bg-warning/90 border-warning/50",
+const statusDotColors: Record<string, string> = {
+  active: "bg-success",
+  cancelled: "bg-muted-foreground/40",
+  trial: "bg-warning",
 };
 
 export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
@@ -66,7 +54,7 @@ export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
 
   return (
     <>
-      <div className="rounded-lg border border-border bg-card p-5 shadow-[0px_3px_9px_rgba(0,0,0,0.03)] hover:shadow-[0px_4px_18px_rgba(0,0,0,0.04),0px_2px_7px_rgba(0,0,0,0.02)] transition-all duration-200">
+      <div className="rounded-2xl border border-border bg-card p-6">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
@@ -85,7 +73,10 @@ export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
               )}
             </div>
             <div className="mt-3 flex items-baseline gap-1.5">
-              <span className="text-[28px] font-semibold tabular-nums leading-none text-foreground">
+              <span
+                className="text-2xl font-bold tabular-nums leading-none text-foreground"
+                style={serif}
+              >
                 {currencySymbols[subscription.currency]}
                 {subscription.amount.toFixed(2)}
               </span>
@@ -96,23 +87,23 @@ export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
             <p className="mt-3 text-sm text-muted-foreground">
               下次扣费：{formatDaysUntil(daysUntil)}
             </p>
-            <div className="mt-3 flex gap-2">
-              <Badge variant="outline" className="text-xs font-medium border-border">
+            <div className="mt-3 flex items-center gap-3">
+              <span className="text-xs text-muted-foreground">
                 {subscriptionCategoryLabels[subscription.category]}
-              </Badge>
-              <Badge
-                variant="outline"
-                className={`text-xs font-medium transition-colors ${statusColors[subscription.status]}`}
-              >
-                {subscriptionStatusLabels[subscription.status]}
-              </Badge>
+              </span>
+              <div className="flex items-center gap-1.5">
+                <div className={`h-2 w-2 rounded-full ${statusDotColors[subscription.status]}`} />
+                <span className="text-xs text-muted-foreground">
+                  {subscriptionStatusLabels[subscription.status]}
+                </span>
+              </div>
             </div>
           </div>
           <div className="flex flex-col gap-1 shrink-0">
             <Button
               size="icon"
               variant="ghost"
-              className="h-7 w-7 rounded-md hover:bg-accent/50 transition-colors"
+              className="h-7 w-7 rounded-md text-muted-foreground hover:text-foreground transition-colors"
               onClick={() => setIsEditing(true)}
             >
               <Pencil className="h-3.5 w-3.5" />
@@ -120,7 +111,7 @@ export function SubscriptionCard({ subscription }: SubscriptionCardProps) {
             <Button
               size="icon"
               variant="ghost"
-              className="h-7 w-7 rounded-md text-destructive hover:bg-destructive/10 transition-colors"
+              className="h-7 w-7 rounded-md text-muted-foreground hover:text-destructive transition-colors"
               onClick={handleDelete}
             >
               <Trash2 className="h-3.5 w-3.5" />
